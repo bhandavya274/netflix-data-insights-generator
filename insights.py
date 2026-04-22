@@ -19,7 +19,7 @@ def generate_insights(df):
 
     temp_df = df.copy()
     temp_df['duration_num'] = temp_df['duration'].str.extract(
-        '(\d+)').astype(float)
+        r'(\d+)').astype(float)
 
     avg_movie = temp_df[temp_df['type'] == 'Movie']['duration_num'].mean()
     max_movie = temp_df[temp_df['type'] == 'Movie']['duration_num'].max()
